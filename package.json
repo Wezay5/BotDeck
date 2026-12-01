@@ -1,0 +1,15 @@
+{
+  "name": "botdeck",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Panneau de contrôle Discord BotDeck",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3"
+  }
+}

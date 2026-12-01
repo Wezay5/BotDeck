@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="BotDeck, panneau de contrôle Discord.">
+  <title>BotDeck | Discord Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section id="login" class="screen active">
+    <div class="login-shell">
+      <div class="brand-lockup"><div class="brand-mark">B</div><div><div class="brand-name">BOTDECK<span>.</span></div><div class="brand-caption">DISCORD CONTROL CENTER</div></div></div>
+      <div class="login-card">
+        <div class="eyebrow"><span class="live-dot"></span> CONNEXION SÉCURISÉE</div>
+        <h1>Ton serveur.<br><span>Ton contrôle.</span></h1>
+        <p class="login-copy">Connecte ton bot Discord pour gérer ton serveur depuis un seul endroit.</p>
+        <label for="token">TOKEN DU BOT</label>
+        <div class="input-wrap"><span class="input-icon">⌑</span><input id="token" type="password" placeholder="Colle le token de ton bot" autocomplete="off"></div>
+        <div class="mode-label">ESPACE DE GESTION</div>
+        <div class="choice">
+          <button class="opt active" data-mode="single"><span>◈</span> Un serveur</button>
+          <button class="opt" data-mode="multi"><span>▦</span> Multi-serveurs</button>
+        </div>
+        <button id="connectBtn" class="primary"><span>Ouvrir BotDeck</span><span class="button-arrow">↗</span></button>
+        <p id="loginError" class="error"></p>
+        <div class="security-note"><span>◉</span> Token conservé en mémoire sur le serveur local. Aucun cookie ni fichier de sauvegarde.</div>
+      </div>
+      <div class="login-footer"><span>BOTDECK © 2026</span><span>MADE FOR DISCORD ADMINS</span></div>
+    </div>
+  </section>
+
+  <section id="app" class="screen">
+    <aside class="sidebar">
+      <div class="brand-lockup sidebar-brand"><div class="brand-mark">B</div><div><div class="brand-name">BOTDECK<span>.</span></div><div class="brand-caption">CONTROL CENTER</div></div></div>
+      <div class="side-section-label">ESPACE</div>
+      <div class="botbox"><img id="botAvatar" alt=""><div class="bot-identity"><strong id="botName"></strong><small id="botId"></small></div><span class="status-dot"></span></div>
+      <div class="server-label">SERVEUR ACTIF</div>
+      <select id="guildSelect" aria-label="Choisir un serveur"></select>
+      <div class="side-section-label nav-heading">GESTION</div>
+      <nav id="nav"></nav>
+      <div class="sidebar-bottom"><div class="sidebar-tip"><span>✦</span><div><b>BotDeck</b><small>Tout ton Discord, au même endroit.</small></div></div><button id="logoutBtn" class="ghost"><span>↪</span> Déconnexion</button></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar"><div><div class="crumb">BOTDECK <span>/</span> ADMINISTRATION</div><div class="page-context">Panneau de gestion</div></div><div class="topbar-right"><span class="connection-pill"><i></i> SESSION ACTIVE</span><div class="top-avatar">B</div></div></header>
+      <div class="workspace-content"><div class="welcome-line"><div><div class="eyebrow">CENTRE DE CONTRÔLE</div><h1>Administration</h1><p>Configure et administre ton serveur Discord.</p></div><div class="date-chip">DISCORD API <b>v10</b></div></div><div id="main"></div></div>
+      <footer class="workspace-footer">BOTDECK <span>•</span> PANNEAU DE CONTRÔLE DISCORD</footer>
+    </main>
+  </section>
+  <datalist id="memberList"></datalist>
+  <div id="toast" class="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
